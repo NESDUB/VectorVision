@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+.env
+.venv
+venv/
+
+# Generated probe outputs (all out_* directories)
+out/
+out_*/
+outputs/
+
+# Large source images (add your own locally)
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.tiff
+!specs/*.png
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride

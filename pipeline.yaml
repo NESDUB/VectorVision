@@ -1,0 +1,43 @@
+# VectorVision — Pipeline Configuration
+# Each pass can be enabled/disabled and tuned independently.
+# Run: python region_classifier.py template.png content.png [output_dir] [pipeline.yaml]
+
+passes:
+
+  pre_assessment:
+    enabled: true
+    diff_threshold: 20        # max-channel |content − template| to count as a content pixel
+
+  pass1_containers:
+    enabled: true
+
+  pass2_subregions:
+    enabled: true
+    # Projection thresholds (padding probe)
+    min_row_fill: 0.02        # row/col needs ≥ this fraction of content pixels to register
+    gap_fill: 0.04            # col/row fill below this → background gap (splits zones)
+    # Zone size minimums
+    min_zone_w: 10            # minimum zone width  (px)
+    min_zone_h: 6             # minimum zone height (px)
+    # Area thresholds for connected-component detection inside zones
+    primary_min_area: 400     # primary pass — catches main elements
+    sparse_min_area: 80       # secondary sparse pass — catches icons and captions
+    # Color-family filter: drop zones whose content-pixel median is too close to container bg
+    color_threshold: 18.0     # CIE Lab distance below this → zone is bg color → dropped
+
+  pass3_classify:
+    enabled: true
+    fill_threshold: 0.88      # fill_ratio ≥ this AND edge_density < edge_threshold → sub-container
+    edge_threshold: 0.20
+
+  pass4_ocr:
+    enabled: true
+    min_conf: 40              # discard OCR word tokens below this Tesseract confidence (0-100)
+    row_merge_ratio: 0.5      # zones sharing ≥ this fraction of their Y range → same text row
+    large_gap_factor: 1.0     # inter-zone gap ≥ (max_zone_w × this) → OCR zones separately
+
+  board:
+    enabled: true
+    width: 3840
+    height: 2560
+    supersample: 2            # render at NX then downscale — higher = smoother edges
